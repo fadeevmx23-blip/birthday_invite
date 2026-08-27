@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>День рождения Ксюши 🎉</title>
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --pink: #ff4f91;
+            --pink-light: #ff8fb5;
+            --purple: #8d6bff;
+            --yellow: #ffd45c;
+            --green: #27c878;
+            --dark: #30252c;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+
+            font-family: 'Montserrat', sans-serif;
+
+            color: var(--dark);
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(255, 157, 194, 0.55),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(157, 132, 255, 0.35),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #fff4f8,
+                    #fffaf1
+                );
+        }
+
+
+        /* ========================================
+           ПРАЗДНИЧНЫЙ ФОН
+        ======================================== */
+
+        .background {
+            position: fixed;
+            inset: 0;
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+
+        /* ШАРЫ */
+
+        .balloon {
+            position: absolute;
+
+            width: 65px;
+            height: 82px;
+
+            border-radius: 50%;
+
+            opacity: 0.75;
+
+            animation:
+                balloonFloat
+                6s ease-in-out infinite;
+        }
+
+        .balloon::before {
+            content: "";
+
+            position: absolute;
+
+            width: 11px;
+            height: 11px;
+
+            bottom: -4px;
+            left: calc(50% - 5px);
+
+            background: inherit;
+
+            transform: rotate(45deg);
+        }
+
+        .balloon::after {
+            content: "";
+
+            position: absolute;
+
+            width: 1px;
+            height: 90px;
+
+            left: 50%;
+            top: 80px;
+
+            background: rgba(80,80,80,0.35);
+        }
+
+
+        .balloon:nth-child(1) {
+            left: 4%;
+            top: 12%;
+            background: #ff6097;
+        }
+
+        .balloon:nth-child(2) {
+            right: 6%;
+            top: 10%;
+            background: #65c9ff;
+            animation-delay: 1s;
+        }
+
+        .balloon:nth-child(3) {
+            left: 10%;
+            bottom: 7%;
+            background: #ffd451;
+            animation-delay: 2s;
+        }
+
+        .balloon:nth-child(4) {
+            right: 11%;
+            bottom: 8%;
+            background: #9a7cff;
+            animation-delay: 1.5s;
+        }
+
+
+        @keyframes balloonFloat {
+
+            0%, 100% {
+                transform:
+                    translateY(0)
+                    rotate(-4deg);
+            }
+
+            50% {
+                transform:
+                    translateY(-25px)
+                    rotate(4deg);
+            }
+        }
+
+
+        /* КОНФЕТТИ */
+
+        .confetti {
+            position: absolute;
+
+            width: 8px;
+            height: 18px;
+
+            animation:
+                confettiFall
+                linear infinite;
+        }
+
+        .confetti:nth-child(5) {
+            left: 15%;
+            background: #ff6097;
+            animation-duration: 7s;
+        }
+
+        .confetti:nth-child(6) {
+            left: 30%;
+            background: #65c9ff;
+            animation-duration: 6s;
+            animation-delay: 1s;
+        }
+
+        .confetti:nth-child(7) {
+            left: 52%;
+            background: #ffd451;
+            animation-duration: 8s;
+            animation-delay: 2s;
+        }
+
+        .confetti:nth-child(8) {
+            left: 70%;
+            background: #9a7cff;
+            animation-duration: 7s;
+            animation-delay: 1.5s;
+        }
+
+        .confetti:nth-child(9) {
+            left: 87%;
+            background: #ff805c;
+            animation-duration: 6s;
+            animation-delay: 3s;
+        }
+
+
+        @keyframes confettiFall {
+
+            0% {
+                top: -30px;
+                transform: rotate(0deg);
+            }
+
+            100% {
+                top: 110vh;
+                transform: rotate(720deg);
+            }
+        }
+
+
+        /* ========================================
+           ПРИЛОЖЕНИЕ
+        ======================================== */
+
+        .app {
+            position: relative;
+
+            width: 100%;
+            height: 100vh;
+
+            z-index: 2;
+        }
+
+
+        /* ========================================
+           СТРАНИЦЫ
+        ======================================== */
+
+        .page {
+            position: absolute;
+
+            inset: 0;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform:
+                translateY(35px)
+                scale(0.97);
+
+            transition:
+                opacity 0.6s ease,
+                transform 0.6s ease,
+                visibility 0.6s;
+        }
+
+
+        .page.active {
+            opacity: 1;
+
+            visibility: visible;
+
+            transform:
+                translateY(0)
+                scale(1);
+        }
+
+
+        /* ========================================
+           КАРТОЧКА
+        ======================================== */
+
+        .card {
+            position: relative;
+
+            width: min(720px, 94vw);
+
+            max-height: 94vh;
+
+            overflow-y: auto;
+
+            padding: 48px 42px;
+
+            text-align: center;
+
+            border-radius: 38px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.95),
+                    rgba(255,255,255,0.78)
+                );
+
+            backdrop-filter: blur(20px);
+
+            border:
+                1px solid rgba(255,255,255,0.9);
+
+            box-shadow:
+                0 30px 80px
+                rgba(98, 46, 74, 0.16),
+
+                inset 0 1px 0
+                rgba(255,255,255,0.9);
+
+            overflow-x: hidden;
+        }
+
+
+        .card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255,105,155,0.16),
+                    transparent 70%
+                );
+
+            top: -90px;
+            right: -60px;
+
+            pointer-events: none;
+        }
+
+
+        .card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(141,107,255,0.13),
+                    transparent 70%
+                );
+
+            bottom: -75px;
+            left: -50px;
+
+            pointer-events: none;
+        }
+
+
+        /* ========================================
+           ЗАГОЛОВКИ
+        ======================================== */
+
+        h1,
+        h2 {
+            position: relative;
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-weight: 700;
+
+            color: #e83f78;
+
+            z-index: 1;
+        }
+
+
+        h1 {
+            font-size:
+                clamp(
+                    38px,
+                    6vw,
+                    62px
+                );
+
+            line-height: 0.98;
+
+            margin-bottom: 28px;
+        }
+
+
+        h2 {
+            font-size:
+                clamp(
+                    52px,
+                    9vw,
+                    80px
+                );
+
+            line-height: 1;
+
+            margin-bottom: 20px;
+        }
+
+
+        .subtitle {
+            position: relative;
+
+            font-size: 16px;
+
+            color: #7c6972;
+
+            line-height: 1.6;
+
+            margin-bottom: 28px;
+
+            z-index: 1;
+        }
+
+
+        /* ========================================
+           ФОТО ДРУЗЕЙ
+        ======================================== */
+
+        .photo-wrapper {
+            position: relative;
+
+            display: inline-block;
+
+            margin-bottom: 30px;
+
+            z-index: 1;
+        }
+
+
+        .photo-wrapper::before {
+            content: "🎈";
+
+            position: absolute;
+
+            left: -30px;
+            top: -25px;
+
+            font-size: 38px;
+
+            animation:
+                miniFloat
+                2s
+                ease-in-out
+                infinite;
+        }
+
+
+        .photo-wrapper::after {
+            content: "✨";
+
+            position: absolute;
+
+            right: -25px;
+            bottom: -15px;
+
+            font-size: 34px;
+
+            animation:
+                miniFloat
+                2.4s
+                ease-in-out
+                infinite;
+        }
+
+
+        .friends-photo {
+            display: block;
+
+            width: min(450px, 78vw);
+            height: 310px;
+
+            object-fit: cover;
+
+            border-radius: 28px;
+
+            border:
+                7px solid white;
+
+            box-shadow:
+                0 20px 45px
+                rgba(70,30,50,0.2);
+
+            animation:
+                photoFloat
+                4s
+                ease-in-out
+                infinite;
+        }
+
+
+        @keyframes photoFloat {
+
+            0%, 100% {
+                transform:
+                    translateY(0)
+                    rotate(-1deg);
+            }
+
+            50% {
+                transform:
+                    translateY(-14px)
+                    rotate(1deg);
+            }
+        }
+
+
+        @keyframes miniFloat {
+
+            0%,100% {
+                transform:
+                    translateY(0)
+                    rotate(-5deg);
+            }
+
+            50% {
+                transform:
+                    translateY(-8px)
+                    rotate(5deg);
+            }
+        }
+
+
+        /* ========================================
+           КАРТИНКИ ЭТАПОВ
+        ======================================== */
+
+        .event-icon {
+            position: relative;
+
+            font-size: 28px;
+
+            margin-bottom: 5px;
+
+            z-index: 1;
+        }
+
+
+        .image-frame {
+            position: relative;
+
+            display: inline-block;
+
+            margin-bottom: 30px;
+
+            z-index: 1;
+        }
+
+
+        .event-image {
+            display: block;
+
+            width: min(430px, 78vw);
+            height: 300px;
+
+            object-fit: cover;
+
+            border-radius: 30px;
+
+            border:
+                7px solid white;
+
+            box-shadow:
+                0 22px 55px
+                rgba(62,30,50,0.22);
+
+            animation:
+                imagePulse
+                0.8s
+                ease-in-out
+                infinite
+                alternate;
+        }
+
+
+        @keyframes imagePulse {
+
+            from {
+                transform:
+                    scale(0.91)
+                    rotate(-1deg);
+            }
+
+            to {
+                transform:
+                    scale(1.035)
+                    rotate(1deg);
+            }
+        }
+
+
+        /* ========================================
+           КНОПКИ
+        ======================================== */
+
+        .btn {
+            position: relative;
+
+            z-index: 10;
+
+            border: none;
+
+            padding:
+                17px
+                34px;
+
+            border-radius: 100px;
+
+            font-family:
+                'Montserrat',
+                sans-serif;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            color: white;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff4f91,
+                    #ff785d
+                );
+
+            box-shadow:
+                0 12px 30px
+                rgba(255,79,145,0.32);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .btn:hover {
+            transform:
+                translateY(-4px)
+                scale(1.03);
+
+            box-shadow:
+                0 18px 35px
+                rgba(255,79,145,0.4);
+        }
+
+
+        .btn:active {
+            transform:
+                scale(0.96);
+        }
+
+
+        /* ========================================
+           ФОРМА
+        ======================================== */
+
+        .form-group {
+            position: relative;
+
+            text-align: left;
+
+            margin:
+                20px 0;
+
+            z-index: 2;
+        }
+
+
+        label {
+            display: block;
+
+            margin-bottom: 9px;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            color: #604d58;
+        }
+
+
+        input {
+            width: 100%;
+
+            padding:
+                17px
+                20px;
+
+            border:
+                2px solid #f0dce4;
+
+            border-radius: 18px;
+
+            outline: none;
+
+            font-family:
+                'Montserrat',
+                sans-serif;
+
+            font-size: 17px;
+
+            background:
+                rgba(255,255,255,0.8);
+
+            transition:
+                border 0.2s,
+                box-shadow 0.2s;
+        }
+
+
+        input:focus {
+            border-color:
+                var(--pink);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(255,79,145,0.1);
+        }
+
+
+        .question {
+            position: relative;
+
+            z-index: 2;
+
+            margin:
+                25px 0
+                15px;
+
+            font-size: 18px;
+
+            font-weight: 700;
+        }
+
+
+        .answers {
+            position: relative;
+
+            z-index: 3;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            gap: 14px;
+
+            min-height: 70px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .yes-btn {
+            background:
+                linear-gradient(
+                    135deg,
+                    #27c878,
+                    #159957
+                );
+
+            box-shadow:
+                0 12px 30px
+                rgba(39,200,120,0.25);
+        }
+
+
+        .no-btn {
+            background: #aaa;
+
+            box-shadow:
+                0 8px 20px
+                rgba(0,0,0,0.1);
+
+            transition:
+                left 0.15s ease,
+                top 0.15s ease;
+        }
+
+
+        /* ========================================
+           МОДАЛЬНОЕ ОКНО
+        ======================================== */
+
+        .modal-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(45,25,35,0.58);
+
+            backdrop-filter:
+                blur(8px);
+
+            z-index: 99999;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition:
+                opacity 0.3s ease,
+                visibility 0.3s ease;
+        }
+
+
+        .modal-overlay.active {
+            opacity: 1;
+
+            visibility: visible;
+        }
+
+
+        .error-modal {
+            width: min(430px, 90vw);
+
+            padding:
+                40px
+                30px;
+
+            text-align: center;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffffff,
+                    #fff5f8
+                );
+
+            box-shadow:
+                0 30px 80px
+                rgba(0,0,0,0.3);
+
+            transform:
+                scale(0.8)
+                translateY(20px);
+
+            transition:
+                transform 0.35s
+                cubic-bezier(.17,.67,.35,1.3);
+        }
+
+
+        .modal-overlay.active
+        .error-modal {
+            transform:
+                scale(1)
+                translateY(0);
+        }
+
+
+        .modal-emoji {
+            font-size: 65px;
+
+            margin-bottom: 10px;
+
+            animation:
+                modalBounce
+                0.8s
+                ease-in-out
+                infinite
+                alternate;
+        }
+
+
+        .error-modal h3 {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: 44px;
+
+            color: #e83f78;
+
+            margin-bottom: 12px;
+        }
+
+
+        .error-modal p {
+            color: #6c5962;
+
+            font-size: 16px;
+
+            line-height: 1.5;
+
+            margin-bottom: 25px;
+        }
+
+
+        @keyframes modalBounce {
+
+            from {
+                transform:
+                    translateY(0)
+                    rotate(-5deg);
+            }
+
+            to {
+                transform:
+                    translateY(-7px)
+                    rotate(5deg);
+            }
+        }
+
+
+        /* ========================================
+           ФИНАЛ
+        ======================================== */
+
+        .final-icon {
+            position: relative;
+
+            font-size: 82px;
+
+            margin-bottom: 10px;
+
+            animation:
+                cakeBounce
+                1s
+                ease-in-out
+                infinite
+                alternate;
+        }
+
+
+        @keyframes cakeBounce {
+
+            from {
+                transform:
+                    translateY(0)
+                    rotate(-5deg);
+            }
+
+            to {
+                transform:
+                    translateY(-12px)
+                    rotate(5deg);
+            }
+        }
+
+
+        .final-message {
+            position: relative;
+
+            z-index: 2;
+
+            font-size: 19px;
+
+            line-height: 1.8;
+
+            color: #55434c;
+        }
+
+
+        .highlight {
+            color: #e83f78;
+
+            font-weight: 700;
+        }
+
+
+        /* ========================================
+           МОБИЛЬНАЯ ВЕРСИЯ
+        ======================================== */
+
+        @media (max-width: 600px) {
+
+            .page {
+                padding: 12px;
+            }
+
+
+            .card {
+                padding:
+                    35px
+                    20px;
+
+                border-radius: 28px;
+            }
+
+
+            h1 {
+                font-size: 40px;
+            }
+
+
+            h2 {
+                font-size: 58px;
+            }
+
+
+            .friends-photo,
+            .event-image {
+                width: 78vw;
+
+                height: 230px;
+            }
+
+
+            .btn {
+                padding:
+                    15px
+                    25px;
+
+                font-size: 15px;
+            }
+
+
+            .balloon {
+                transform:
+                    scale(0.65);
+            }
+
+
+            .final-icon {
+                font-size: 65px;
+            }
+
+
+            .final-message {
+                font-size: 17px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- ========================================
+     ФОН
+======================================== -->
+
+<div class="background">
+
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+
+</div>
+
+
+<div class="app">
+
+
+    <!-- ========================================
+         СТРАНИЦА 1
+    ======================================== -->
+
+    <section
+        class="page active"
+        id="page1"
+    >
+
+        <div class="card">
+
+            <h1>
+                🎉 Приглашение для наших друзей
+                на день рождения Ксюши!
+            </h1>
+
+            <p class="subtitle">
+                27 - это клуб, кому надо, те войдут!
+            </p>
+
+
+            <div class="photo-wrapper">
+
+
+             <img
+                    class="friends-photo"
+                    src="https://i.ibb.co/w9qMmND/2026-08-27-09-33-27.jpg"
+                    alt="Фото друзей"
+                >
+
+            </div>
+
+
+            <br>
+
+
+            <button
+                class="btn"
+                onclick="nextPage()"
+            >
+                Узнать план 🎁
+            </button>
+
+        </div>
+
+    </section>
+
+    <section
+        class="page"
+        id="page2"
+    >
+
+        <div class="card">
+
+            <div class="event-icon">
+                🍻
+            </div>
+
+            <h2>
+                Пиво и вино
+            </h2>
+
+            <p class="subtitle">
+                Нормально хряпнем за здоровей моей супруги!
+            </p>
+
+
+            <div class="image-frame">
+
+                <img
+                    class="event-image"
+                    src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=80"
+                    alt="Пиво и вино"
+                >
+
+            </div>
+
+
+            <br>
+
+
+            <button
+                class="btn"
+                onclick="nextPage()"
+            >
+                Далее →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         СТРАНИЦА 3
+         ШАШЛЫК
+    ======================================== -->
+
+    <section
+        class="page"
+        id="page3"
+    >
+
+        <div class="card">
+
+            <div class="event-icon">
+                🔥
+            </div>
+
+            <h2>
+                Шашлык
+            </h2>
+
+            <p class="subtitle">
+           Опрокинем рюмочку и пойдем толпой жарить мясо!
+            </p>
+
+
+            <div class="image-frame">
+
+                <img
+                    class="event-image"
+                    src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80"
+                    alt="Шашлык"
+                >
+
+            </div>
+
+
+            <br>
+
+
+            <button
+                class="btn"
+                onclick="nextPage()"
+            >
+                Далее →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         СТРАНИЦА 4
+         НАСТОЛКИ
+    ======================================== -->
+
+    <section
+        class="page"
+        id="page4"
+    >
+
+        <div class="card">
+
+            <div class="event-icon">
+                🎲
+            </div>
+
+            <h2>
+                Настолки
+            </h2>
+
+            <p class="subtitle">
+                После того как нахуяримся, можно снова играть в 500 злобных карт и вспоминать смерть Алины. Либо поиграть в крокодила и изображать нашу лучшую подругу Six Seven!
+            </p>
+
+
+            <div class="image-frame">
+
+                <img
+                    class="event-image"
+                    src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=900&q=80"
+                    alt="Настольные игры"
+                >
+
+            </div>
+
+
+            <br>
+
+
+            <button
+                class="btn"
+                onclick="nextPage()"
+            >
+                Далее →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         СТРАНИЦА 5
+         ТОРТИК
+    ======================================== -->
+
+    <section
+        class="page"
+        id="page5"
+    >
+
+        <div class="card">
+
+            <div class="event-icon">
+                🎂✨
+            </div>
+
+            <h2>
+                Тортик
+            </h2>
+
+            <p class="subtitle">
+                Стандартная СНГ традиция - когда будем уже в сопли, мы вынесем торик (я его ебну на пол)
+            </p>
+
+
+            <div class="image-frame">
+
+                <!--
+                    ЗАМЕНИТЕ ЭТУ КАРТИНКУ
+                    НА СВОЙ ТОРТИК
+                -->
+
+                <img
+                    class="event-image"
+                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80"
+                    alt="Тортик"
+                >
+
+            </div>
+
+
+            <br>
+
+
+            <button
+                class="btn"
+                onclick="nextPage()"
+            >
+                Далее → 🎉
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         СТРАНИЦА 6
+         РЕГИСТРАЦИЯ
+    ======================================== -->
+
+    <section
+        class="page"
+        id="page6"
+    >
+
+        <div class="card">
+
+            <div class="event-icon">
+                💌
+            </div>
+
+            <h2>
+                Осталось зарегистрироваться
+            </h2>
+
+            <p class="subtitle">
+                А то хуй знает, вдруг еще кто-то левый придет
+            </p>
+
+
+            <!-- ИМЯ -->
+
+            <div class="form-group">
+
+                <label for="name">
+                    Введите имя:
+                </label>
+
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Ваше имя"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- ВОПРОС -->
+
+            <div class="question">
+                Сможете ли прийти на ДР?
+            </div>
+
+
+            <!-- ОТВЕТЫ -->
+
+            <div class="answers">
+
+                <button
+                    type="button"
+                    class="btn yes-btn"
+                    id="yesButton"
+                    onclick="selectYes()"
+                >
+                    Конечно! 
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn no-btn"
+                    id="noButton"
+                >
+                    Нет (я пидор) 😢
+                </button>
+
+            </div>
+
+
+            <!-- ОТПРАВИТЬ -->
+
+            <button
+                type="button"
+                class="btn"
+                onclick="submitForm()"
+            >
+                Отправить 🎁
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================
+         СТРАНИЦА 7
+         ФИНАЛ
+    ======================================== -->
+
+    <section
+        class="page"
+        id="page7"
+    >
+
+        <div class="card">
+
+            <div class="final-icon">
+                🎂
+            </div>
+
+
+            <h1>
+                Приглашение принято!
+            </h1>
+
+
+            <p class="final-message">
+
+                Уважаемый(-ая)
+                <span
+                    class="highlight"
+                    id="guestName"
+                >
+                    гость
+                </span>!
+
+                <br><br>
+
+                Ждём вас на мероприятие! 🎉
+
+                <br><br>
+
+                📅
+                <span class="highlight">
+                    5 сентября 2026
+                </span>
+
+                <br>
+
+                🕓
+                <span class="highlight">
+                    16:00
+                </span>
+
+                <br><br>
+
+                📍
+                <span class="highlight">
+                    09 Son Thuy 3
+                </span>
+
+                <br><br>
+
+                🍻 🔥 🎲 🎂
+
+                <br><br>
+
+                <strong>
+                    До встречи! ❤️
+                </strong>
+
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ========================================
+     МОДАЛЬНОЕ ОКНО
+======================================== -->
+
+<div
+    class="modal-overlay"
+    id="errorModal"
+>
+
+    <div class="error-modal">
+
+        <div class="modal-emoji">
+            🎂
+        </div>
+
+
+        <h3>
+            Попробуй ещё раз 😏
+        </h3>
+
+
+        <p id="errorText">
+            Заполни все обязательные поля ❤️
+        </p>
+
+
+        <button
+            class="btn"
+            onclick="closeErrorModal()"
+        >
+            Хорошо ❤️
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+    /* ========================================
+       ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
+    ======================================== */
+
+    let currentPage = 1;
+
+
+    function nextPage() {
+
+        if (currentPage >= 7) {
+            return;
+        }
+
+
+        const current =
+            document.getElementById(
+                "page" + currentPage
+            );
+
+
+        current.classList.remove(
+            "active"
+        );
+
+
+        currentPage++;
+
+
+        const next =
+            document.getElementById(
+                "page" + currentPage
+            );
+
+
+        next.classList.add(
+            "active"
+        );
+
+    }
+
+
+
+    /* ========================================
+       СОСТОЯНИЕ ОТВЕТА
+    ======================================== */
+
+    let answerSelected = false;
+
+    let selectedAnswer = null;
+
+
+
+    /* ========================================
+       КНОПКА "БОЛЬШАЯ ДА"
+    ======================================== */
+
+    function selectYes() {
+
+        answerSelected = true;
+
+        selectedAnswer = "yes";
+
+
+        const yesButton =
+            document.getElementById(
+                "yesButton"
+            );
+
+
+        yesButton.style.transform =
+            "scale(1.08)";
+
+
+        yesButton.style.boxShadow =
+            `
+            0 0 0 5px
+            rgba(39,200,120,0.2),
+
+            0 15px 35px
+            rgba(39,200,120,0.35)
+            `;
+
+    }
+
+
+
+    /* ========================================
+       УБЕГАЮЩАЯ КНОПКА "НЕТ"
+    ======================================== */
+
+    const noButton =
+        document.getElementById(
+            "noButton"
+        );
+
+
+    noButton.addEventListener(
+        "mouseenter",
+        moveNoButton
+    );
+
+
+    noButton.addEventListener(
+        "touchstart",
+        function(event) {
+
+            event.preventDefault();
+
+            moveNoButton();
+
+        }
+    );
+
+
+    function moveNoButton() {
+
+        const container =
+            document.querySelector(
+                ".answers"
+            );
+
+
+        const rect =
+            container.getBoundingClientRect();
+
+
+        const buttonRect =
+            noButton.getBoundingClientRect();
+
+
+        const maxX =
+            rect.width -
+            buttonRect.width;
+
+
+        const maxY =
+            rect.height -
+            buttonRect.height;
+
+
+        const x =
+            Math.random() *
+            Math.max(maxX, 0);
+
+
+        const y =
+            Math.random() *
+            Math.max(maxY, 0);
+
+
+        noButton.style.position =
+            "absolute";
+
+
+        noButton.style.left =
+            x + "px";
+
+
+        noButton.style.top =
+            y + "px";
+
+    }
+
+
+
+    /* ========================================
+       ОТПРАВКА ФОРМЫ
+    ======================================== */
+
+    function submitForm() {
+
+        const nameInput =
+            document.getElementById(
+                "name"
+            );
+
+
+        const name =
+            nameInput.value.trim();
+
+
+
+        /* -------------------------------
+           НЕТ ИМЕНИ + НЕТ ОТВЕТА
+        -------------------------------- */
+
+        if (
+            !name &&
+            !answerSelected
+        ) {
+
+            showErrorModal(
+                "Хули не все заполнено?"
+            );
+
+            nameInput.focus();
+
+            return;
+        }
+
+
+
+        /* -------------------------------
+           НЕТ ИМЕНИ
+        -------------------------------- */
+
+        if (!name) {
+
+            showErrorModal(
+                "Хули имя не заполнено?"
+            );
+
+            nameInput.focus();
+
+            return;
+        }
+
+
+
+        /* -------------------------------
+           НЕТ ОТВЕТА
+        -------------------------------- */
+
+        if (!answerSelected) {
+
+            showErrorModal(
+                "Нужно выбрать, сможешь ли ты прийти на ДР"
+            );
+
+            return;
+        }
+
+
+
+        /* -------------------------------
+           ВСЁ ЗАПОЛНЕНО
+        -------------------------------- */
+
+        document.getElementById(
+            "guestName"
+        ).textContent =
+            name;
+
+
+        document.getElementById(
+            "page" + currentPage
+        ).classList.remove(
+            "active"
+        );
+
+
+        currentPage = 7;
+
+
+        document.getElementById(
+            "page7"
+        ).classList.add(
+            "active"
+        );
+
+
+        createConfetti();
+
+    }
+
+
+
+    /* ========================================
+       ПОКАЗ МОДАЛКИ
+    ======================================== */
+
+    function showErrorModal(message) {
+
+        const modal =
+            document.getElementById(
+                "errorModal"
+            );
+
+
+        const errorText =
+            document.getElementById(
+                "errorText"
+            );
+
+
+        errorText.textContent =
+            message;
+
+
+        modal.classList.add(
+            "active"
+        );
+
+    }
+
+
+
+    /* ========================================
+       ЗАКРЫТИЕ МОДАЛКИ
+    ======================================== */
+
+    function closeErrorModal() {
+
+        document
+            .getElementById(
+                "errorModal"
+            )
+            .classList.remove(
+                "active"
+            );
+
+    }
+
+
+
+    /* ========================================
+       ЗАКРЫТИЕ ПО КЛИКУ ВНЕ ОКНА
+    ======================================== */
+
+    document
+        .getElementById(
+            "errorModal"
+        )
+        .addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target === this
+                ) {
+
+                    closeErrorModal();
+
+                }
+
+            }
+        );
+
+
+
+    /* ========================================
+       ФИНАЛЬНОЕ КОНФЕТТИ
+    ======================================== */
+
+    function createConfetti() {
+
+        for (
+            let i = 0;
+            i < 100;
+            i++
+        ) {
+
+            const confetti =
+                document.createElement(
+                    "div"
+                );
+
+
+            confetti.style.position =
+                "fixed";
+
+
+            confetti.style.width =
+                "9px";
+
+
+            confetti.style.height =
+                "18px";
+
+
+            confetti.style.left =
+                Math.random() *
+                100 +
+                "vw";
+
+
+            confetti.style.top =
+                "-30px";
+
+
+            confetti.style.background =
+                [
+                    "#ff4f91",
+                    "#ffd451",
+                    "#65c9ff",
+                    "#9a7cff",
+                    "#27c878",
+                    "#ff805c"
+                ][
+                    Math.floor(
+                        Math.random() * 6
+                    )
+                ];
+
+
+            confetti.style.zIndex =
+                "9999";
+
+
+            confetti.style.transform =
+                `rotate(
+                    ${Math.random() * 360}deg
+                )`;
+
+
+            confetti.style.transition =
+                `
+                    top
+                    ${2 + Math.random() * 3}s
+                    linear,
+
+                    transform
+                    ${2 + Math.random() * 3}s
+                    linear
+                `;
+
+
+            document.body.appendChild(
+                confetti
+            );
+
+
+            setTimeout(() => {
+
+                confetti.style.top =
+                    "110vh";
+
+
+                confetti.style.transform =
+                    `rotate(
+                        ${720 + Math.random() * 720}deg
+                    )`;
+
+            }, 50);
+
+
+            setTimeout(() => {
+
+                confetti.remove();
+
+            }, 6000);
+
+        }
+
+    }
+
+
+</script>
+
+</body>
+</html>
